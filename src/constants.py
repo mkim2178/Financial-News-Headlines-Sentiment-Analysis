@@ -8,6 +8,12 @@ NEWS_PATH = ROOT / "data" / "raw" / "nasdaq_exteral_data.parquet"
 PRICE_PATH = ROOT / "data" / "raw" / "prices.parquet"
 STOCK_UNIVERSE_PATH = ROOT / "data" / "processed" / "stock_universe.csv"
 
+# define paths for aligned data and cleaned news headlines data
+PROCESSED_DIR = STOCK_UNIVERSE_PATH.parent
+ALIGNED_PATH = PROCESSED_DIR / "daily_prices_and_news_counts.parquet"
+HEADLINES_PATH = PROCESSED_DIR / "clean_headlines.parquet"
+MODEL_DATA_PATH = PROCESSED_DIR / "return_labels_and_price_features.parquet"
+
 # define the annual news coverage requirements
 # year range: 2016 - 2021
 # headline threshold for each ticker per year: 260 (approximately 5 headlines per week for 52 weeks)
