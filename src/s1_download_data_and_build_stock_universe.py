@@ -11,17 +11,14 @@ from src.constants import (
     NEWS_PATH,
     PRICE_PATH,
     STOCK_UNIVERSE_PATH,
+    NEWS_BATCH_SIZE,
+    HEADLINE_COLUMNS,
     NEWS_START_YEAR,
     NEWS_END_YEAR,
     NEWS_YEARS,
     NEWS_HEADLINE_THRESHOLD
 )
 
-# define the batch size for processing headlines to limit memory usage
-NEWS_BATCH_SIZE = 50_000
-
-# define the columns for the headlines
-HEADLINE_COLUMNS = ["Date", "Stock_symbol", "Article_title"]
 
 # define the Hugging Face path to download the stock news dataset
 NEWS_HF_PATH = f"datasets/beachside1234/FNSPID/Stock_news/{NEWS_PATH.name}"
@@ -254,7 +251,7 @@ def save_stock_universe_and_prices(
     # reload prices and match the date index's time unit before comparing prices
     saved_prices = pd.read_parquet(PRICE_PATH)
     expected_prices = filtered_prices.copy()
-    expected_prices.index = expected_prices.index.as_unit(saved_prices.index.unit, round_ok=False)
+    expected_prices.index = expected_prices.index.as_unit(saved_prices.index.unit)
     pd.testing.assert_frame_equal(saved_prices, expected_prices)
 
 

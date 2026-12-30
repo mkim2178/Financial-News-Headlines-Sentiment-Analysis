@@ -15,3 +15,9 @@ NEWS_START_YEAR = 2016
 NEWS_END_YEAR = 2021
 NEWS_YEARS = list(range(NEWS_START_YEAR, NEWS_END_YEAR + 1))
 NEWS_HEADLINE_THRESHOLD = 260
+
+# define the batch size for processing headlines to limit memory usage
+NEWS_BATCH_SIZE = 50_000
+
+# define the columns for the headlines
+HEADLINE_COLUMNS = ["Date", "Stock_symbol", "Article_title"]
