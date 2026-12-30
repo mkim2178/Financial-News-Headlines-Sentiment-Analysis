@@ -1,17 +1,17 @@
 from pathlib import Path
 
-# project root and raw news file
+# project root directory
 ROOT = Path(__file__).resolve().parents[1]
-NEWS_PATH = ROOT / "data" / "raw" / "nasdaq_exteral_data.parquet"
 
-# path of prices and stock universe
+# define paths for the raw data and the final stock universe
+NEWS_PATH = ROOT / "data" / "raw" / "nasdaq_exteral_data.parquet"
 PRICE_PATH = ROOT / "data" / "raw" / "prices.parquet"
 STOCK_UNIVERSE_PATH = ROOT / "data" / "processed" / "stock_universe.csv"
 
-# years for which news coverage is considered
+# define the annual news coverage requirements
+# year range: 2016 - 2021
+# headline threshold for each ticker per year: 260 (approximately 5 headlines per week for 52 weeks)
 NEWS_START_YEAR = 2016
 NEWS_END_YEAR = 2021
 NEWS_YEARS = list(range(NEWS_START_YEAR, NEWS_END_YEAR + 1))
-
-# a minimum number of headlines per ticker per year required for stock selection
-HEADLINE_THRESHOLD = 260
+NEWS_HEADLINE_THRESHOLD = 260
