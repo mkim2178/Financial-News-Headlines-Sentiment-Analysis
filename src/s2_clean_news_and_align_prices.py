@@ -6,7 +6,10 @@ from src.constants import (
     PRICE_PATH,
     STOCK_UNIVERSE_PATH,
     NEWS_BATCH_SIZE,
-    HEADLINE_COLUMNS
+    HEADLINE_COLUMNS,
+    PROCESSED_DIR,
+    ALIGNED_PATH,
+    HEADLINES_PATH
 )
 
 # define the years of news coverage used in the study
@@ -19,10 +22,6 @@ MODEL_START_DATE = "2016-01-05"
 # December 18 requires a full weekend of news, but coverage ends on December 16
 MODEL_END_DATE = "2023-12-15"
 
-# define the path for saving aligned data and cleaned headlines
-PROCESSED_DIR = STOCK_UNIVERSE_PATH.parent
-ALIGNED_PATH = PROCESSED_DIR / "daily_prices_and_news_counts.parquet"
-HEADLINES_PATH = PROCESSED_DIR / "clean_headlines.parquet"
 
 def load_tickers_and_close_prices() -> tuple[list[str], pd.DataFrame]:
     """load the selected tickers and their daily adjusted closing prices"""
