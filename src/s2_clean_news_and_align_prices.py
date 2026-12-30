@@ -9,7 +9,7 @@ from src.constants import (
     HEADLINE_COLUMNS
 )
 
-# define the start and end year for training and testing
+# define the years of news coverage used in the study
 STUDY_START_YEAR = 2016
 STUDY_END_YEAR = 2023
 
