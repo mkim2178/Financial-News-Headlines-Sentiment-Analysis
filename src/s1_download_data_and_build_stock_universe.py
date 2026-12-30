@@ -151,7 +151,7 @@ def select_equity_candidates(candidates: pd.DataFrame) -> pd.DataFrame:
         try:
             quote_types[ticker] = yf.Ticker(ticker).info.get("quoteType")
         except Exception as error:
-            print(f"lookup failed for {ticker}: {error}")
+            print(f"yfinance lookup failed for {ticker}. This ticker will be excluded. Error: {error}")
             quote_types[ticker] = None
 
     # keep tickers that yfinance classifies as equities
