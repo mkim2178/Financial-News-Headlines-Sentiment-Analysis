@@ -31,3 +31,12 @@ To satisfy for complete news coverage at both ends of the study period, predicti
 - use price history outside the prediction period to compute trailing features for the earliest dates and the next-day label for the final date
 
 All 94,094 stock-day pairs have a next-trading-day return label and five features with no missing or infinite values.
+
+### 4. headline sentiment and daily stock sentiment
+- use `ProsusAI/finbert` to estimate the probability of positive, negative, and neutral sentiment for each unique headline title
+- compute each headline's sentiment score as the positive probability minus the negative probability, giving a value between -1 and +1
+- assign the same score to every occurance of an exact title across stocks and dates because FinBERT receives only the headline text
+- give each headline equal weight when averaging sentiment scores for each stock and trading day, using the trading dates assigned in stage 2
+- set `sentiment_mean` to zero on days without headlines and keep `headline_count` to distinguish those days from days when headline scores average to zero
+
+FinBERT scored 212,345 unique titles across 274,466 headline rows. Of the 94,094 stock-day pairs, 77,556 had headlines and 16,538 had none.
