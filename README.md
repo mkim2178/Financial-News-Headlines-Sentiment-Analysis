@@ -44,10 +44,10 @@ FinBERT scored 212,345 unique titles across 274,466 headline rows. Of the 94,094
 
 ### 5. classification target and modeling datasets
 - compute the median next-trading-day return across all 47 stocks for each prediction date
-- assign a binary classification target (`outperform_1d`) of 1 if a stock's next-trading-day return, and 0 otherwise
+- assign a binary classification target (`outperform_1d`) of 1 if a stock's next-trading-day return exceeds the median return, and 0 otherwise
 - use five price-based features for the price-only model and add `sentiment_mean` and `headline_count` for the price + news model
 - exclude realized future returns, median future returns, classification targets, and target end dates from the input features
-- use expanding-windo validation with three folds:
+- use expanding-window validation with three folds:
     - train on 2016-2018 and validate on 2019
     - train on 2016-2019 and validate on 2020
     - train on 2016-2020 and validate on 2021
