@@ -35,7 +35,7 @@ All 94,094 stock-day pairs have a next-trading-day return label and five feature
 ### 4. headline sentiment and daily stock sentiment
 - use `ProsusAI/finbert` to estimate the probability of positive, negative, and neutral sentiment for each unique headline title
 - compute each headline's sentiment score as the positive probability minus the negative probability, giving a value between -1 and +1
-- assign the same score to every occurance of an exact title across stocks and dates because FinBERT receives only the headline text
+- assign the same score to every occurrence of an exact title across stocks and dates because FinBERT receives only the headline text
 - give each headline equal weight when averaging sentiment scores for each stock and trading day, using the trading dates assigned in stage 2
 - set `sentiment_mean` to zero on days without headlines and keep `headline_count` to distinguish those days from days when headline scores average to zero
 

@@ -98,11 +98,11 @@ def score_unique_titles(
 
             # get three raw scores per headline, one for each sentiment class (positive, negative, neutral)
             logits = model(**inputs).logits
-            
+
             # each row represents one headline, and each column represents a sentiment class
             # dim=1 applies softmax across the three classes so each row sums to 1
             probabilities = torch.softmax(logits, dim=1).cpu()
-            
+
             # collect each batch on the CPU in the order the headlines were scored
             probability_batches.append(probabilities)
 
@@ -199,7 +199,7 @@ def load_title_scores(headlines: pd.DataFrame) -> pd.DataFrame:
     """load saved FinBERT scores and verify that they cover the current headlines"""
 
     title_scores = pd.read_parquet(TITLE_SCORES_PATH)
-    
+
     # check title coverage, probabilities, labels, and scores before reusing them
     verify_title_scores(headlines, title_scores)
 
