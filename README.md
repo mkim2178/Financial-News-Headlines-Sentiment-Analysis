@@ -41,3 +41,18 @@ All 94,094 stock-day pairs have a next-trading-day return label and five price-b
 - set `sentiment_mean` to zero on days without headlines and keep `headline_count` to distinguish those days from days when headline scores average to zero
 
 FinBERT scored 212,345 unique titles across 274,466 headline rows. Of the 94,094 stock-day pairs, 77,556 had headlines and 16,538 had none.
+
+### 5. classification target and modeling datasets
+- compute the median next-trading-day return across all 47 stocks for each prediction date
+- assign a binary classification target (`outperform_1d`) of 1 if a stock's next-trading-day return, and 0 otherwise
+- use five price-based features for the price-only model and add `sentiment_mean` and `headline_count` for the price + news model
+- exclude realized future returns, median future returns, classification targets, and target end dates from the input features
+- use expanding-windo validation with three folds:
+    - train on 2016-2018 and validate on 2019
+    - train on 2016-2019 and validate on 2020
+    - train on 2016-2020 and validate on 2021
+- use 2016-2021 for final model training and reserve 2022-2023 for out-of-sample testing
+- exclude observations whose target end dates extend beyond their assigned periods to prevent target leakage across split boundaries
+- use identical training, validation, and test observations for both models
+
+The classification dataset contains 94,094 stock-day pairs, with 51.07% belonging to class 0 and 48.93% belonging to class 1. The final training dataset contains 70,923 observations and the test dataset contains 23,124 observations, with 47 observations excluded at the train-test boundary.
