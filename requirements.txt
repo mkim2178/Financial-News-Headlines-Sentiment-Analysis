@@ -1,7 +1,9 @@
 datasets
+lightgbm
 numpy
 pandas
 pyarrow
+scikit-learn
 torch
 transformers
 yfinance
