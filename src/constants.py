@@ -14,6 +14,10 @@ ALIGNED_PATH = PROCESSED_DIR / "daily_prices_and_news_counts.parquet"
 HEADLINES_PATH = PROCESSED_DIR / "clean_headlines.parquet"
 MODEL_DATA_PATH = PROCESSED_DIR / "return_labels_and_price_features.parquet"
 
+# define paths for FinBERT title scores and model data with daily sentiment
+TITLE_SCORES_PATH = PROCESSED_DIR / "finbert_title_scores.parquet"
+MODEL_DATA_WITH_SENTIMENT_PATH = PROCESSED_DIR / "model_data_with_sentiment.parquet"
+
 # define the annual news coverage requirements
 # year range: 2016 - 2021
 # headline threshold for each ticker per year: 260 (approximately 5 headlines per week for 52 weeks)
