@@ -21,6 +21,12 @@ MODEL_DATA_WITH_SENTIMENT_PATH = PROCESSED_DIR / "model_data_with_sentiment.parq
 # define the path for the classification model data
 CLASSIFICATION_DATA_PATH = PROCESSED_DIR / "classification_model_data.parquet"
 
+# define paths for classification model evaluation results and predictions
+VALIDATION_RESULTS_PATH = PROCESSED_DIR / "validation_results.parquet"
+VALIDATION_SUMMARY_PATH = PROCESSED_DIR / "validation_summary.csv"
+TEST_RESULTS_PATH = PROCESSED_DIR / "test_results.csv"
+TEST_PREDICTIONS_PATH = PROCESSED_DIR / "test_predictions.parquet"
+
 # define the annual news coverage requirements
 # year range: 2016 - 2021
 # headline threshold for each ticker per year: 260 (approximately 5 headlines per week for 52 weeks)

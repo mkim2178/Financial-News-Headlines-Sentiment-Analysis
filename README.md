@@ -56,3 +56,27 @@ FinBERT scored 212,345 unique titles across 274,466 headline rows. Of the 94,094
 - use identical training, validation, and test observations for both models
 
 The classification dataset contains 94,094 stock-day pairs, with 51.07% belonging to class 0 and 48.93% belonging to class 1. The final training dataset contains 70,923 observations and the test dataset contains 23,124 observations, with 47 observations excluded at the train-test boundary.
+
+### 6. classification model training and evaluation
+- compare Logistic Regression and LightGBM using both price-only and price + news feature sets, resulting in four model configurations
+- standardize input features for Logistic Regression using a pipeline fitted only on the corresponding training dataset
+- use grid search with three expanding-window validation folds to select hyperparameters independently for each model configuration
+- use identical hyperparameter search spaces for both feature sets within each algorithm
+- use mean validation ROC-AUC as the primary metric for hyperparameter selection
+- evaluate classification performance using ROC-AUC, accuracy, F1-score, and log loss, with a classification threshold of 0.5 for accuracy and F1-score
+- retrain each model using its selected hyperparameters and the complete final training dataset from 2016-2021
+- evaluate all four final models on the held-out test dataset from 2022-2023 without further hyperparameter tuning
+- save and verify the complete tuning results, validation summary, test evaluation metrics, and predicted probabilities for subsequent backtesting
+
+A total of 516 model fits were performed during hyperparameter tuning.
+
+| Model | Mean validation ROC-AUC | Test ROC-AUC | Test accuracy | Test F1-score | Test log loss |
+|---|---:|---:|---:|---:|---:|
+| Logistic Regression (price-only) | 0.5060 | 0.5020 | 0.5082 | 0.0511 | 0.6929 |
+| Logistic Regression (price + news) | 0.5095 | 0.4967 | 0.5073 | 0.1071 | 0.6933 |
+| LightGBM (price-only) | 0.5113 | 0.5040 | 0.5102 | 0.2617 | 0.6933 |
+| LightGBM (price + news) | 0.5122 | 0.4962 | 0.5011 | 0.4002 | 0.6958 | 
+
+Adding news-based features slightly improved mean validation ROC-AUC for both algorithms, but these improvements did not generalize to the held-out test period. All four model configurations achieved test ROC-AUC scores close to 0.50, providing little evidence that incorporating news-based features improves out-of-sample predictive performance.
+
+The verified test predictions cover 47 stocks across 492 trading days, resulting in 23,124 stock-day pairs for subsequent portfolio backtesting.
