@@ -225,6 +225,7 @@ __marimo__/
 
 # local datasets
 data/
+data_backup/
 
 # ignore .DS_Store files on macOS
 .DS_Store

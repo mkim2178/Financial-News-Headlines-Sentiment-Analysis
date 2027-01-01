@@ -23,12 +23,12 @@ from src.constants import (
     VALIDATION_RESULTS_PATH,
     VALIDATION_SUMMARY_PATH,
     TEST_RESULTS_PATH,
-    TEST_PREDICTIONS_PATH
+    TEST_PREDICTIONS_PATH,
+    TARGET
 )
 
 from src.s5_prepare_modeling_datasets import (
     FEATURE_SETS,
-    TARGET,
     build_validation_folds,
     build_final_split,
     verify_model_data,

@@ -27,6 +27,15 @@ VALIDATION_SUMMARY_PATH = PROCESSED_DIR / "validation_summary.csv"
 TEST_RESULTS_PATH = PROCESSED_DIR / "test_results.csv"
 TEST_PREDICTIONS_PATH = PROCESSED_DIR / "test_predictions.parquet"
 
+# define paths for portfolio backtesting results
+DAILY_RANKING_RESULTS_PATH = PROCESSED_DIR / "daily_ranking_results.parquet"
+RANKING_SUMMARY_PATH = PROCESSED_DIR / "ranking_summary.csv"
+BACKTEST_PERFORMANCE_SUMMARY_PATH = PROCESSED_DIR / "backtest_performance_summary.csv"
+BACKTEST_COST_IMPACT_SUMMARY_PATH = PROCESSED_DIR / "backtest_cost_impact_summary.csv"
+BACKTEST_DAILY_RETURNS_PATH = PROCESSED_DIR / "backtest_daily_returns.parquet"
+BACKTEST_PORTFOLIO_VALUES_PATH = PROCESSED_DIR / "backtest_portfolio_values.parquet"
+BACKTEST_TRADING_DETAILS_PATH = PROCESSED_DIR / "backtest_trading_details.parquet"
+
 # define the annual news coverage requirements
 # year range: 2016 - 2021
 # headline threshold for each ticker per year: 260 (approximately 5 headlines per week for 52 weeks)
@@ -40,3 +49,6 @@ NEWS_BATCH_SIZE = 50_000
 
 # define the columns for the headlines
 HEADLINE_COLUMNS = ["Date", "Stock_symbol", "Article_title"]
+
+# define the binary classification target
+TARGET = "outperform_1d"

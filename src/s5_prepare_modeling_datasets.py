@@ -4,7 +4,8 @@ import numpy as np
 from src.constants import (
     MODEL_DATA_WITH_SENTIMENT_PATH,
     PRICE_PATH,
-    CLASSIFICATION_DATA_PATH
+    CLASSIFICATION_DATA_PATH,
+    TARGET
 )
 
 # five price-based features
@@ -27,9 +28,6 @@ FEATURE_SETS = {
     "price_only": PRICE_FEATURES,
     "price_news": PRICE_FEATURES + NEWS_FEATURES
 }
-
-# define the binary classification target
-TARGET = "outperform_1d"
 
 # define the validation years and the start of the held-out test period
 VALIDATION_YEARS = [2019, 2020, 2021]
